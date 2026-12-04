@@ -105,7 +105,7 @@ QUESTIONS_HARD = [
 
 
 
-'''
+
 set_website_title("Lebron Quiz")
 set_site_information(
     author="Tighe Duffy",
@@ -116,7 +116,7 @@ set_site_information(
 )
 hide_debug_information()
 set_website_framed(False)
-'''
+
 
 @route
 def index(state: State) -> Page:
