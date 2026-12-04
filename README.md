@@ -1,2 +1,2 @@
-# drafter-deployment-template-v1
-Your first Drafter website!
+# Hi, Welcome to the LeBron Quiz!
+LeBron Quiz is an interactive website built with Python and the Drafter library that tests how well you know LeBron James, with a focus on his 2026–27 season with the Philadelphia 76ers. Players enter their name, choose an easy, medium or hard difficulty, and answer multiple-choice questions about LeBron's career, from his draft year and championships to his new contract with Philly. After each answer, the site says whether you got it right, and at the end it gives your score along with a playful verdict on your fandom. A separate stats page lets users look up LeBron's points, wins, games played and record for the season.
