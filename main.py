@@ -6,7 +6,10 @@ from dataclasses import dataclass
 
 @dataclass
 class Game:
-    """general information about the game that Lebron played this season"""
+    """
+    ARGS: Holds general information about a game LeBron played this season (opponent, points scored, and whether it was a win).
+    RETURNS: A Game object
+    """
     opponent: str
     points: int
     win: bool
@@ -14,7 +17,10 @@ class Game:
 
 @dataclass
 class Question:
-    """ Stores questions and asks user about the difficulty of said questions"""
+    """
+    ARGS: Stores a quiz question's text, its answer options, and the correct answer.
+    RETURNS: A Question object
+    """
     question_text: str
     options: list[str]
     answer: str
@@ -22,7 +28,10 @@ class Question:
 
 @dataclass
 class Lebron:
-    """ Lebron's stats stored in its own place"""
+    """
+    ARGS: Stores LeBron's stats (points, name, GOAT status, wins, games played, and record) in one place.
+    RETURNS: A Lebron object
+    """
     points: int
     full_name: str
     the_goat: bool
@@ -32,7 +41,10 @@ class Lebron:
     
 @dataclass
 class State:
-    """ Everything the site must remember between pages"""
+    """
+    ARGS: Stores everything the site must remember between pages (score, games, player name, stats, questions, and progress).
+    RETURNS: A State object
+    """
     correct_answers: int
     games: list[Game]
     player_name: str
@@ -108,6 +120,10 @@ set_website_framed(False)
 
 @route
 def index(state: State) -> Page:
+    """
+    ARGS: Takes the current state and shows the home page with buttons to start the quiz or view stats.
+    RETURNS: Page - the home page
+    """ 
     return Page(state, [
         Header("Welcome to Lebron quiz! \n WE LOVE LEBRON", 1),
         Button("Start Quiz", "whats_your_name"),
@@ -116,6 +132,10 @@ def index(state: State) -> Page:
 
 @route
 def whats_your_name(state: State) -> Page:
+    """
+    ARGS: Takes the current state and asks the player for their name before the quiz starts.
+    RETURNS: Page - a page with a text box for the player's name
+    """
     return Page(state, [
         Header("What's your name?"),
         TextBox("new_player_name", state.player_name),
@@ -125,13 +145,21 @@ def whats_your_name(state: State) -> Page:
 
 @route
 def new_name(state: State, new_player_name: str) -> Page:
+    """
+    ARGS: Takes the current state and the name the player typed, and saves that name to the state.
+    RETURNS: Page - the difficulty selection page
+    """
     state.player_name = new_player_name
     return select_difficulty(state)
 
 
 @route
-def select_difficulty(state: State) -> Page: 
-  return Page(state, [
+def select_difficulty(state: State) -> Page:
+    """
+    ARGS: Takes the current state, greets the player by name, and asks which difficulty they want.
+    RETURNS: Page - a page with a difficulty drop-down and a Start button
+    """
+    return Page(state, [
       Header("Hi " + state.player_name + " Welcome to the Lebron Quiz!"),
       "\nPick your difficulty \n", 
       SelectBox("difficulty", ["easy", "medium", "hard"], "easy"),
@@ -141,18 +169,26 @@ def select_difficulty(state: State) -> Page:
 
 @route
 def add_questions(state: State, difficulty: str):
-  if difficulty == "easy":
-    state.questions = QUESTIONS_EASY
-  elif difficulty == "medium":
-    state.questions = QUESTIONS_MEDIUM
-  elif difficulty == "hard":
-    state.questions = QUESTIONS_HARD
-  return display_quiz_question(state)
+    """
+    ARGS: Takes the current state and the chosen difficulty, and loads the matching set of questions.
+    RETURNS: Page - the first quiz question
+    """
+    if difficulty == "easy":
+      state.questions = QUESTIONS_EASY
+    elif difficulty == "medium":
+      state.questions = QUESTIONS_MEDIUM
+    elif difficulty == "hard":
+      state.questions = QUESTIONS_HARD
+    return display_quiz_question(state)
 
 
 
 @route
 def display_quiz_question(state: State) -> Page:
+    """
+    ARGS: Takes the current state and shows the current question with a button for each answer option.
+    RETURNS: Page - the current quiz question
+    """
     question = state.questions[state.question_number]
     content = [
         Header("Question " + str(state.question_number + 1)),
@@ -167,6 +203,10 @@ def display_quiz_question(state: State) -> Page:
 
 @route
 def right_or_wrong(state: State, chosen: str) -> Page:
+    """
+    ARGS: Takes the current state and the player's chosen answer, checks if it's correct, updates the score, and moves to the next question.
+    RETURNS: Page - a Correct/Wrong message with a button to the next question or to the results
+    """
     question = state.questions[state.question_number]
     state.question_number = state.question_number + 1
     if chosen == question.answer:
@@ -187,6 +227,10 @@ def right_or_wrong(state: State, chosen: str) -> Page:
 
 @route
 def results(state: State) -> Page:
+    """
+    ARGS: Takes the current state, calculates the player's quiz score, and picks a message based on how well they did.
+    RETURNS: Page - the results page with the score, a message, and a Play again button
+    """
     total = len(state.questions)
     if state.correct_answers / total >= 1:
         conclusion = "Good. LeGoat would be proud of you"
@@ -206,6 +250,10 @@ def results(state: State) -> Page:
 
 @route
 def reset_quiz(state: State) -> Page:
+    """
+    ARGS: Takes the current state and resets the question number, score, and questions back to the start.
+    RETURNS: Page - the home page
+    """
     state.question_number = 0
     state.correct_answers = 0
     state.questions = []
@@ -215,6 +263,10 @@ def reset_quiz(state: State) -> Page:
 
 @route
 def stats_page(state: State) -> Page:
+    """
+    ARGS: Takes the current state, totals LeBron's points, and shows the stats page with a drop-down to pick a stat.
+    RETURNS: Page - the stats page showing the currently selected stat
+    """
     total = 0
     for game in state.games:
         total = total + game.points
@@ -232,6 +284,10 @@ def stats_page(state: State) -> Page:
 
 @route
 def stat_viewer(state: State, ideal_stats: str) -> Page:
+    """
+    ARGS: Takes the current state and the stat the player picked, calculates LeBron's points, wins, games played, and record, and saves the chosen one to display.
+    RETURNS: Page - the stats page with the chosen stat filled in
+    """
     total = 0
     wins = 0
     best = state.games[0]
